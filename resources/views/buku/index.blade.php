@@ -1,12 +1,22 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
     <title>Daftar Buku</title>
 </head>
 <body>
 
-    <h1>Daftar Buku</h1>
+    <h2>Daftar Buku</h2>
+
+    <p>
+        Masuk sebagai {{ auth()->user()->name }}
+    </p>
+
+    <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit">Keluar</button>
+    </form>
 
     <p>
         <a href="{{ route('buku.create') }}">Tambah Buku</a>
