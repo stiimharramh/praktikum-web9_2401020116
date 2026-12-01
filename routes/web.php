@@ -25,10 +25,17 @@ Route::middleware('guest')->group(function () {
 // Route untuk pengguna yang sudah login
 Route::middleware('auth')->group(function () {
 
+    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
-    Route::resource('buku', BukuController::class)
-        ->except('show');
+    // Admin dan pembaca boleh melihat daftar buku
+    Route::get('/buku', [BukuController::class, 'index'])
+        ->name('buku.index');
 
+    // Hanya admin yang boleh melakukan CRUD buku
+    Route::middleware('can:kelola-buku')->group(function () {
+        Route::resource('buku', BukuController::class)
+            ->except(['index', 'show']);
+    });
 });
